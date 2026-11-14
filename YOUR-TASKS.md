@@ -205,6 +205,30 @@ goes straight onto the pages:
 
 ---
 
+## 11. Cloudflare Web Analytics — see how many people visit 🔴 5 minutes, free
+
+**Why Claude can't:** it needs an account in your name (email + password).
+
+**Why:** today nothing counts visitors - there is no number to look at. The
+site is already wired for Cloudflare's free counter: no cookies, counts every
+visitor (including people who click ปฏิเสธ), shows visits, pages, where
+visitors came from, countries and phone vs computer. It only needs a token.
+
+**Steps**
+1. Go to https://dash.cloudflare.com/sign-up and create a free account
+   (no card needed). **You do not need to move your domain to Cloudflare.**
+2. Left menu → **Analytics & Logs** → **Web Analytics** → **Add a site**
+3. Hostname: `lallathailand.com` → select it in the box that appears → **Done**
+4. It shows a code snippet like
+   `<script ... data-cf-beacon='{"token": "a1b2c3d4e5f6..."}'>`
+5. Copy **only the token** - the long code inside the quotes after `"token":` -
+   and send it to Claude. It goes live within a minute; numbers appear in the
+   Cloudflare dashboard a few minutes after the first visit.
+
+Visits before this is connected can't be recovered.
+
+---
+
 ## Already done — nothing for you to do
 
 - ✅ Accessibility: 0 violations, checked automatically on every push, at both

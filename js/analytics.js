@@ -62,8 +62,8 @@ function send(event) {
   if (ANALYTICS.clarity && typeof window.clarity === 'function') {
     window.clarity('event', name);
   }
-  /* Cloudflare Web Analytics counts page views only - it has no
-     custom-event API, so nothing to forward here. */
+  /* Cloudflare Web Analytics (startVisitCounter) counts page views
+     only - it has no custom-event API, so nothing to forward here. */
 }
 
 /* ── Provider bootstrap, called only after consent ──────────── */
@@ -88,17 +88,26 @@ function startAnalytics() {
     document.head.appendChild(s);
   }
 
-  if (ANALYTICS.cloudflare) {
-    const s = document.createElement('script');
-    s.defer = true;
-    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    s.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS.cloudflare }));
-    document.head.appendChild(s);
-  }
-
   ready = true;
   while (queue.length) send(queue.shift());
 }
+
+/* ── Visit counter: Cloudflare Web Analytics ────────────────────
+   Loaded for EVERY visitor, not only those who accept the banner:
+   it sets no cookies, stores nothing in the browser and does not
+   fingerprint, so it identifies no one - it only counts page views,
+   referrers, countries and devices. That is why the banner can stay
+   a gate for cookie-based tools (GA4, Clarity) while the visit count
+   still covers people who refuse. The banner text says so. */
+function startVisitCounter() {
+  if (!ANALYTICS.cloudflare) return;
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: ANALYTICS.cloudflare }));
+  document.head.appendChild(s);
+}
+startVisitCounter();
 
 /* Refusal: throw the buffer away rather than hold it. */
 function discardAnalytics() { queue.length = 0; }

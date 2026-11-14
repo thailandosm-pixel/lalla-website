@@ -98,8 +98,8 @@ const SPECS = ctx.window.SPECS || {};
 }
 
 /* ── 3. Page shell ──────────────────────────────────────────── */
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-  + "font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; base-uri 'self'; "
+const CSP = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+  + "font-src 'self'; connect-src 'self' https://api.web3forms.com https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; "
   + "object-src 'none'; frame-src 'none'; upgrade-insecure-requests";
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const abs = (p) => /^https?:/.test(p) ? p : `${S.SITE_URL}/${String(p).replace(/^\/+/, '')}`;

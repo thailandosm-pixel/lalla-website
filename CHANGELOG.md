@@ -7,6 +7,27 @@ Live site: https://lallathailand.com · Repo: thailandosm-pixel/lalla-website
 
 ---
 
+## 2026-11-15 — Visit counter ready (Cloudflare Web Analytics, waiting for a token)
+
+Nothing has ever counted visitors: the consent banner only stores each
+visitor's own choice in their browser, and no analytics provider was
+connected. The site is now wired for **Cloudflare Web Analytics** (free):
+
+- loads for **every** visitor, not only those who accept - it sets no
+  cookies, stores nothing and does not fingerprint, so it needs no consent;
+  the banner stays the gate for cookie-based tools (GA4, Clarity)
+- banner text corrected: it said "หากคุณปฏิเสธ เราจะไม่เก็บข้อมูลการใช้งานของคุณ",
+  which would have become untrue; it now says visits are counted anonymously
+  without cookies and that refusing turns off analytics cookies
+- CSP allows `static.cloudflareinsights.com` (script) and
+  `cloudflareinsights.com` (beacon) on every page and in the build
+
+Tested with a dummy token on the built site: beacon loads with the banner
+unanswered, 0 cookies set, no CSP violation. Inactive until the token is
+added to `ANALYTICS.cloudflare` in `js/analytics.js` (YOUR-TASKS task 11).
+
+---
+
 ## 2026-11-09 — 11 topic pages, and 3,405 lines of scraper junk removed
 
 **Seven more pages**, one per distinct customer need, so the site covers

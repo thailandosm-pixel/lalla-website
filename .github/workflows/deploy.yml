@@ -74,7 +74,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # 4. Tell Bing & co. (IndexNow) that the pages changed. Runs only after a
   #    successful deploy, and never fails the run - it is a courtesy ping.

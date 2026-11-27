@@ -7,6 +7,8 @@
 #    2.1 AA violation.
 # 3. Only if both pass is _site/ published to GitHub Pages. A broken
 #    change never reaches the live site - it stays on the last good one.
+# 4. After deploying, every sitemap URL is submitted to IndexNow (Bing,
+#    DuckDuckGo, Yahoo, Ecosia ...). Google uses Search Console instead.
 #
 # Pull requests run steps 1-2 only.
 name: Build, check, deploy
@@ -73,3 +75,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 4. Tell Bing & co. (IndexNow) that the pages changed. Runs only after a
+  #    successful deploy, and never fails the run - it is a courtesy ping.
+  notify-search-engines:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Submit every sitemap URL to IndexNow
+        run: |
+          # the new version can take a moment to reach GitHub's CDN
+          sleep 60
+          node tools/indexnow.mjs

@@ -229,6 +229,21 @@ Visits before this is connected can't be recovered.
 
 ---
 
+## 12. Stop iCloud removing the website files from this Mac 🟡 30 seconds
+
+**Why Claude can't:** it's a Finder setting on your Mac.
+
+**Why:** the website folder is on your Desktop, which iCloud syncs. To save
+space iCloud had quietly moved 23 of its files (product photos, spec files)
+to the cloud, and the website build froze waiting for them. Nothing was
+lost - GitHub has every file - but it can happen again at any time.
+
+**Steps:** in Finder, right-click the folder `Desktop/Lalla/Website` →
+**Keep Downloaded**. (If you don't see that option: System Settings →
+your name → iCloud → iCloud Drive → turn off **Optimise Mac Storage**.)
+
+---
+
 ## Already done — nothing for you to do
 
 - ✅ Accessibility: 0 violations, checked automatically on every push, at both

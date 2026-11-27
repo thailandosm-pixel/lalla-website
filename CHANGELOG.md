@@ -7,6 +7,27 @@ Live site: https://lallathailand.com · Repo: thailandosm-pixel/lalla-website
 
 ---
 
+## 2026-11-27 — Automatic IndexNow submission after every deploy
+
+18 days after the topic pages went live, the site still did not appear in
+the search index Claude can query - not for "lallathailand", not for
+"site:lallathailand.com". Google is reached through Search Console (owner's
+login); for the rest, the site now uses **IndexNow** - free, no account -
+which notifies Bing, and through Bing's index DuckDuckGo, Yahoo, Ecosia and
+ChatGPT search, plus Yandex, Seznam and Naver.
+
+- `eb36ce28c47640b2a1c5d03af2fac189.txt` at the site root proves ownership
+- `tools/indexnow.mjs` reads the live sitemap and submits every URL
+- new `notify-search-engines` job in `deploy.yml` runs it after each
+  successful deploy; it can never fail or block a deploy
+
+**Also found: iCloud had evicted 23 project files** (8 Samsung photos,
+4 project photos, 3 spec files, scripts) from this Mac - the Desktop folder
+syncs to iCloud. The build hung waiting on them; they were re-downloaded.
+GitHub is unaffected (it has every file), but see YOUR-TASKS task 12.
+
+---
+
 ## 2026-11-15 — Visit counter ready (Cloudflare Web Analytics, waiting for a token)
 
 Nothing has ever counted visitors: the consent banner only stores each

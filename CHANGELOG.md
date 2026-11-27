@@ -20,6 +20,10 @@ ChatGPT search, plus Yandex, Seznam and Naver.
 - `tools/indexnow.mjs` reads the live sitemap and submits every URL
 - new `notify-search-engines` job in `deploy.yml` runs it after each
   successful deploy; it can never fail or block a deploy
+- first CI submission got **HTTP 403**: the engine checked the key file
+  seconds after it first went live. Resubmitted all 785 URLs by hand -
+  **HTTP 200, accepted**. The script now waits and retries on 403, and
+  reports the real error instead of a misleading "not live yet".
 
 **Also found: iCloud had evicted 23 project files** (8 Samsung photos,
 4 project photos, 3 spec files, scripts) from this Mac - the Desktop folder
